@@ -101,7 +101,7 @@ button:focus-visible {
   text-decoration: none;
 }
 
-.name {
+.shell > .name {
   grid-area: name;
   align-self: center;
   margin: 0;
@@ -469,7 +469,7 @@ ol.posts li::before {
     display: none;
   }
 
-  .name {
+  .shell > .name {
     margin: 0 0 3pt;
     font-size: 24pt;
     letter-spacing: 0.02em;

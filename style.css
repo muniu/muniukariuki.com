@@ -24,11 +24,11 @@
 
 :root {
   color-scheme: dark;
-  --ground: #11151f;
-  --ink: #e9ebf1;
-  --muted: #98a0b3;
-  --rule: #262c3b;
-  --accent: #f2b84b;
+  --ground: #232e35;
+  --ink: #f0ead0;
+  --muted: rgba(240, 234, 208, 0.72);
+  --rule: #36454f;
+  --accent: #cc7722;
   --sans: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
   --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
 }
@@ -54,8 +54,9 @@ body {
 }
 
 a {
-  color: var(--accent);
-  text-decoration-thickness: 1px;
+  color: var(--ink);
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 1.5px;
   text-underline-offset: 4px;
 }
 
@@ -90,9 +91,9 @@ button:focus-visible {
   place-items: center;
   width: 2.75rem;
   height: 2.75rem;
+  border: 2px solid var(--accent);
   border-radius: 50%;
-  background: var(--accent);
-  color: var(--ground);
+  color: var(--ink);
   font-family: var(--sans);
   font-size: 1rem;
   font-weight: 800;
@@ -147,7 +148,7 @@ button:focus-visible {
 }
 
 .nav a[aria-current="page"] {
-  color: var(--accent);
+  color: var(--ink);
 }
 
 .nav a[aria-current="page"]::before {
@@ -241,8 +242,36 @@ ol.posts li::before {
 
 /* CV */
 
+.cv h1 {
+  margin-bottom: 0.75rem;
+}
+
+.cv-contact {
+  margin: 0;
+  font-family: var(--sans);
+  font-size: 1.0625rem;
+  line-height: 1.7;
+}
+
+.cv h2 {
+  margin: 3.5rem 0 1.25rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.cv-skills {
+  color: var(--muted);
+  font-size: 1.125rem;
+  line-height: 1.6;
+}
+
 .role {
-  margin-bottom: 2.75rem;
+  margin-bottom: 3rem;
+}
+
+.role + .role {
+  padding-top: 3rem;
+  border-top: 1px solid var(--rule);
 }
 
 .role-head {
@@ -253,31 +282,52 @@ ol.posts li::before {
   gap: 0 1.5rem;
 }
 
-.role-dates {
+.role h3 {
+  font-size: 1.25rem;
+}
+
+.role-dates,
+.cv-earlier {
   color: var(--muted);
   font-family: var(--sans);
-  font-size: 0.9375rem;
+  font-size: 1rem;
   white-space: nowrap;
 }
 
+.cv-earlier {
+  margin: 0 0 0.75rem;
+}
+
 .role-org {
-  margin: 0.1rem 0 0.75rem;
-  color: var(--muted);
+  margin: 0.15rem 0 1rem;
+  font-family: var(--sans);
   font-size: 1.0625rem;
-  line-height: 1.55;
+  font-weight: 500;
+  line-height: 1.4;
 }
 
 .role ul,
 .plain-list {
   margin: 0;
-  padding-left: 1.2rem;
+  padding-left: 1.25rem;
   font-size: 1.125rem;
   line-height: 1.6;
 }
 
 .role li,
 .plain-list li {
-  margin-bottom: 0.5rem;
+  margin-bottom: 0.65rem;
+  padding-left: 0.25rem;
+}
+
+.role li::marker,
+.plain-list li::marker {
+  color: var(--accent);
+}
+
+.role-print {
+  margin: 3rem 0 0;
+  font-size: 1.0625rem;
 }
 
 .print-button {
@@ -285,10 +335,11 @@ ol.posts li::before {
   padding: 0;
   border: 0;
   background: none;
-  color: var(--accent);
+  color: var(--ink);
   font: inherit;
   text-decoration: underline;
-  text-decoration-thickness: 1px;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 1.5px;
   text-underline-offset: 4px;
   cursor: pointer;
 }
@@ -377,60 +428,141 @@ ol.posts li::before {
   }
 }
 
+@page {
+  size: A4;
+  margin: 16mm 8mm;
+}
+
 @media print {
   :root {
     color-scheme: light;
     --ground: #ffffff;
-    --ink: #000000;
-    --muted: #444444;
-    --rule: #cccccc;
-    --accent: #000000;
+    --ink: #111111;
+    --muted: #555555;
+    --rule: #bbbbbb;
+    --accent: #111111;
+  }
+
+  html,
+  body {
+    background: #ffffff;
   }
 
   body {
     font-size: 10.5pt;
-    line-height: 1.45;
+    line-height: 1.5;
+    orphans: 3;
+    widows: 3;
   }
 
   .shell {
     display: block;
-    padding: 0;
+    padding: 0 12mm;
   }
 
   .mark,
   .nav,
   .foot,
   .print-button,
-  h1 {
+  .role-print,
+  .cv h1 {
     display: none;
   }
 
   .name {
-    margin-bottom: 1rem;
-    font-size: 20pt;
+    margin: 0 0 3pt;
+    font-size: 24pt;
+    letter-spacing: 0.02em;
   }
 
   main {
     margin-top: 0;
   }
 
-  h2 {
-    margin: 1.25rem 0 0.5rem;
-    font-size: 13pt;
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .cv-contact {
+    margin: 0;
+    padding-bottom: 10pt;
+    border-bottom: 1.5pt solid #111111;
+    color: var(--muted);
+    font-size: 10pt;
+    line-height: 1.5;
+  }
+
+  .cv-contact br {
+    display: none;
+  }
+
+  .cv-contact a + br + a::before {
+    content: "   |   ";
+    white-space: pre;
+  }
+
+  .cv h2 {
+    margin: 16pt 0 8pt;
+    padding-bottom: 3pt;
+    border-bottom: 0.75pt solid var(--rule);
+    font-size: 12.5pt;
+    break-after: avoid;
+  }
+
+  .cv p {
+    margin: 0 0 6pt;
+  }
+
+  .cv-skills {
+    font-size: 10pt;
+    line-height: 1.5;
   }
 
   .role {
-    margin-bottom: 1rem;
+    margin: 0 0 11pt;
     break-inside: avoid;
   }
 
-  .role ul,
-  .plain-list,
-  .role-org {
-    font-size: inherit;
+  .role + .role {
+    padding-top: 11pt;
+    border-top: 0.5pt solid #dddddd;
   }
 
-  a {
-    text-decoration: none;
+  .role-head,
+  .role-org {
+    break-after: avoid;
+  }
+
+  .role h3 {
+    font-size: 11.5pt;
+  }
+
+  .role-dates,
+  .cv-earlier {
+    font-size: 9.5pt;
+  }
+
+  .role-org {
+    margin: 1pt 0 5pt;
+    font-size: 10.5pt;
+  }
+
+  .role ul,
+  .plain-list {
+    padding-left: 13pt;
+    font-size: 10.5pt;
+    line-height: 1.5;
+  }
+
+  .role li,
+  .plain-list li {
+    margin-bottom: 3pt;
+    padding-left: 2pt;
+    break-inside: avoid;
+  }
+
+  .cv-earlier {
+    margin: 0 0 5pt;
   }
 }
